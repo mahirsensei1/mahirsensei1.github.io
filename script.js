@@ -224,16 +224,18 @@ const SOCIAL_LINKS = {
 
   let currentLang = 'en';
 
-  // 3-Mode Theme Switcher (Warm | Light | Dark)
+  // 3-Mode Brightness / Theme Dropdown (Warm | Light | Dark — Default: Warm)
   const THEME_STORAGE_KEY = 'mahir_portfolio_theme';
-  const themeButtons = document.querySelectorAll('.theme-btn[data-theme]');
+  const themeDropdownWrap = document.getElementById('theme-dropdown-wrap');
+  const themeTriggerBtn = document.getElementById('theme-trigger-btn');
+  const themeOptions = document.querySelectorAll('.theme-option[data-theme]');
   const validThemes = new Set(['warm', 'light', 'dark']);
 
   function applyTheme(theme) {
     const targetTheme = validThemes.has(theme) ? theme : 'warm';
     document.documentElement.setAttribute('data-theme', targetTheme);
-    themeButtons.forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.theme === targetTheme);
+    themeOptions.forEach((opt) => {
+      opt.classList.toggle('is-active', opt.dataset.theme === targetTheme);
     });
     try {
       localStorage.setItem(THEME_STORAGE_KEY, targetTheme);
@@ -244,18 +246,32 @@ const SOCIAL_LINKS = {
 
   try {
     const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-    if (savedTheme && validThemes.has(savedTheme)) {
-      applyTheme(savedTheme);
-    }
+    applyTheme(savedTheme && validThemes.has(savedTheme) ? savedTheme : 'warm');
   } catch {
-    // ignore storage errors
+    applyTheme('warm');
   }
 
-  themeButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      applyTheme(btn.dataset.theme);
+  themeTriggerBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = themeDropdownWrap.classList.toggle('is-open');
+    themeTriggerBtn.setAttribute('aria-expanded', String(isOpen));
+    playPop();
+  });
+
+  themeOptions.forEach((opt) => {
+    opt.addEventListener('click', () => {
+      applyTheme(opt.dataset.theme);
+      themeDropdownWrap?.classList.remove('is-open');
+      themeTriggerBtn?.setAttribute('aria-expanded', 'false');
       playPop();
     });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (themeDropdownWrap && !themeDropdownWrap.contains(e.target)) {
+      themeDropdownWrap.classList.remove('is-open');
+      themeTriggerBtn?.setAttribute('aria-expanded', 'false');
+    }
   });
 
   // Language Toggle (EN | বাংলা)
@@ -496,10 +512,9 @@ const SOCIAL_LINKS = {
     });
   }
 
-  // Subtle Tactile Sound Effects (Web Audio API — Immediate Unlock & Sound Toggle)
+  // Clean Tactile Click/Tap Pop Sound (Web Audio API)
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   let audioCtx = null;
-  let lastWhooshTime = 0;
   let soundEnabled = true;
 
   const soundToggleBtn = document.getElementById('sound-toggle-btn');
@@ -523,63 +538,11 @@ const SOCIAL_LINKS = {
     return audioCtx;
   }
 
-  ['pointerdown', 'mousedown', 'touchstart', 'keydown', 'mousemove'].forEach((evt) => {
-    document.addEventListener(evt, ensureAudio, { passive: true });
-  });
-
   soundToggleBtn?.addEventListener('click', () => {
     soundEnabled = !soundEnabled;
     updateSoundUI();
     if (soundEnabled) playPop();
   });
-
-  function triggerWhooshSound(ctx) {
-    const now = ctx.currentTime;
-    const duration = 0.16;
-    const bufferSize = Math.floor(ctx.sampleRate * duration);
-    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) {
-      data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufferSize) * Math.PI);
-    }
-
-    const noise = ctx.createBufferSource();
-    noise.buffer = buffer;
-
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.Q.setValueAtTime(1.6, now);
-    filter.frequency.setValueAtTime(360, now);
-    filter.frequency.exponentialRampToValueAtTime(1050, now + 0.08);
-    filter.frequency.exponentialRampToValueAtTime(340, now + duration);
-
-    const gain = ctx.createGain();
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.06, now + 0.04);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-    noise.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
-    noise.start(now);
-    noise.stop(now + duration);
-  }
-
-  function playWhoosh(fromClick = false) {
-    if (!soundEnabled) return;
-    const nowMs = performance.now();
-    if (!fromClick && nowMs - lastWhooshTime < 110) return;
-    lastWhooshTime = nowMs;
-
-    const ctx = ensureAudio();
-    if (!ctx) return;
-
-    if (ctx.state === 'running') {
-      triggerWhooshSound(ctx);
-    } else if (fromClick) {
-      ctx.resume().then(() => triggerWhooshSound(ctx)).catch(() => {});
-    }
-  }
 
   function playPop() {
     if (!soundEnabled) return;
@@ -610,25 +573,13 @@ const SOCIAL_LINKS = {
     }
   }
 
-  const heroPortraitFrame = document.getElementById('hero-portrait-frame');
-  if (heroPortraitFrame) {
-    heroPortraitFrame.addEventListener('mouseenter', () => playWhoosh(false));
-    heroPortraitFrame.addEventListener('click', playPop);
-  }
-
-  document.querySelectorAll('.nav-link').forEach((el) => {
-    el.addEventListener('mouseenter', () => playWhoosh(false));
-    el.addEventListener('click', () => playWhoosh(true));
-  });
-
-  document.querySelectorAll('.editorial-card, .nihon-light-card').forEach((card) => {
-    card.addEventListener('mouseenter', () => playWhoosh(false));
-    card.addEventListener('click', playPop);
-  });
-
-  document.querySelectorAll('.nihon-visit-btn, .connect-trigger-pill, .lang-btn, .brand-logo').forEach((btn) => {
-    btn.addEventListener('click', playPop);
-  });
+  document
+    .querySelectorAll(
+      '#hero-portrait-frame, .nav-link, .editorial-card, .nihon-light-card, .nihon-visit-btn, .connect-trigger-pill, .lang-btn, .brand-logo, .copy-email-btn'
+    )
+    .forEach((el) => {
+      el.addEventListener('click', playPop);
+    });
 
   // Smooth 3D Tilt & Soft Glow on Creations Cards
   document.querySelectorAll('.tilt-card').forEach((card) => {

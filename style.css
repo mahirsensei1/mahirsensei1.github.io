@@ -275,48 +275,96 @@ button {
   color: var(--text-charcoal);
 }
 
-/* 3-Mode Theme Switcher (Warm | Light | Dark) */
-.theme-toggle {
+/* Compact Brightness / Theme Dropdown (Warm | Light | Dark) */
+.theme-dropdown-wrap {
+  position: relative;
+}
+
+.theme-trigger-btn {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  justify-content: center;
+  width: 42px;
   height: 42px;
-  padding: 4px 5px;
-  border-radius: 999px;
+  border-radius: 50%;
   background: var(--pill-bg);
   border: 1px solid var(--border-beige);
-  box-shadow: 0 8px 24px rgba(26, 26, 26, 0.05);
-}
-
-.theme-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 32px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0 10px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--text-warm-gray);
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-editorial);
-}
-
-.theme-btn:hover {
   color: var(--text-charcoal);
-  transform: translateY(-1px);
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(26, 26, 26, 0.05);
+  transition: transform 0.2s var(--ease-editorial), border-color 0.2s ease, background 0.2s ease;
 }
 
-.theme-btn.is-active {
+.theme-trigger-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-gold);
+}
+
+.theme-trigger-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.theme-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 138px;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--modal-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-beige);
+  box-shadow: var(--shadow-hover);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px) scale(0.96);
+  transition:
+    opacity 0.22s var(--ease-editorial),
+    transform 0.22s var(--ease-editorial),
+    visibility 0.22s;
+  z-index: 50;
+}
+
+.theme-dropdown-wrap.is-open .theme-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 11px;
+  border: none;
+  background: transparent;
+  color: var(--text-charcoal);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.theme-option:hover {
+  background: var(--bg-sand);
+}
+
+.theme-option.is-active {
   background: var(--text-charcoal);
   color: var(--bg-cream);
 }
 
 .theme-swatch {
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   border: 1px solid rgba(128, 128, 128, 0.45);
   flex-shrink: 0;
@@ -1532,14 +1580,6 @@ button {
   .nav-link {
     font-size: 12px;
     padding: 5px 9px;
-  }
-
-  .theme-label {
-    display: none;
-  }
-
-  .theme-btn {
-    padding: 5px;
   }
 
   .footer-inner {
