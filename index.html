@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdullah Al Mahir — Video Editor, Content Creator &amp; Website Developer</title>
+  <meta
+    name="description"
+    content="Abdullah Al Mahir — Video Editor, Content Creator, Website Developer, and Mechanical Engineer. Explore Mahir Visuals, MAHIR ZONE, UC Podcast, Nihongo, and Mahir Speak."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600;1,700&family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Soft Ambient Gradient Glow Background (Clean Luxury Warm Off-White) -->
+  <div class="ambient-glow-layer" aria-hidden="true">
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
+  </div>
+
+  <!-- Top Minimal Navigation Bar (Floating Pill Bar System with Hover Pop-up) -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo" aria-label="Go to Home">
+        Mahir.
+      </a>
+
+      <div class="nav-right-group">
+        <nav class="nav-pill-bar" aria-label="Primary Navigation">
+          <a href="#podcast" class="nav-link" data-section="podcast" data-i18n="navPodcast">Podcast</a>
+          <a href="#creations" class="nav-link" data-section="creations" data-i18n="navCreations">Creations</a>
+          <a href="#website" class="nav-link" data-section="website" data-i18n="navWebsite">Website</a>
+          <button type="button" class="nav-link nav-contact-btn" id="open-contact-btn" data-section="contact" data-i18n="navContact">Contact</button>
+        </nav>
+
+        <!-- EN | বাংলা Language Toggle -->
+        <div class="lang-toggle" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+          <span class="lang-divider" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Single-Page Smooth Scroll Content -->
+  <main class="single-page-main">
+    <!-- SECTION 0: HERO / INTRODUCTION -->
+    <section class="hero-section" id="home" aria-label="Introduction">
+      <div class="container hero-wrapper">
+        <!-- Centered Name Directly Above Portrait -->
+        <div class="hero-name-header">
+          <h1 class="hero-name" data-i18n="heroName">Abdullah Al Mahir</h1>
+        </div>
+
+        <!-- 3-Column Hero Grid: Left Discipline | Large Center Portrait | Right Discipline -->
+        <div class="hero-grid">
+          <!-- Left: Mechanical Engineer -->
+          <div class="hero-role-col hero-role-left">
+            <span class="discipline-eyebrow" data-i18n="engEyebrow">Discipline 01</span>
+            <h2 class="discipline-title" data-i18n="engTitle">Mechanical Engineer</h2>
+            <p class="discipline-desc" data-i18n="engDesc">
+              Driven by analytical precision and structured problem-solving — applying mechanical
+              systems thinking and engineering discipline to design practical, real-world solutions.
+            </p>
+          </div>
+
+          <!-- Center: Background-Removed Portrait (Hover to pop-out & zoom above arch) -->
+          <div class="hero-portrait-wrap">
+            <div class="portrait-arch-frame" id="hero-portrait-frame">
+              <div class="portrait-arch-bg" aria-hidden="true"></div>
+              <img
+                src="images/mahir-hero-cutout.png"
+                alt="Abdullah Al Mahir — Mechanical Engineer and Video Editor"
+                class="hero-portrait"
+              />
+            </div>
+          </div>
+
+          <!-- Right: Video Editor, Content Creator & Website Developer (Highlighted) -->
+          <div class="hero-role-col hero-role-right">
+            <span class="discipline-eyebrow is-highlighted" data-i18n="vidEyebrow">Primary Craft</span>
+            <h2 class="discipline-title is-highlighted" id="vid-title-el">
+              Video Editor, Content Creator <span class="ampersand-italic">&amp;</span> Website Developer
+            </h2>
+            <p class="discipline-desc" data-i18n="vidDesc">
+              Transforming raw footage into high-retention visual stories and building clean,
+              interactive websites — blending cinematic pacing, creative direction, and modern web craft.
+            </p>
+
+            <!-- Highlighted Corner Connect Hover Menu -->
+            <div class="hero-connect-corner">
+              <div class="connect-hover-box" id="connect-hover-box">
+                <button type="button" class="connect-trigger-pill" aria-haspopup="true" aria-expanded="false">
+                  <span class="connect-trigger-icons" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                      <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M22.675 0h-21.35C.597 0 0 .597 0 1.326v21.348C0 23.403.597 24 1.326 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.597 1.323-1.326V1.326C24 .597 23.403 0 22.675 0z"/>
+                    </svg>
+                  </span>
+                  <span data-i18n="connectLabel">Connect</span>
+                  <span class="connect-chevron" aria-hidden="true">▾</span>
+                </button>
+
+                <div class="connect-dropdown" role="menu">
+                  <a
+                    href="mailto:abdullahalmahir.into@gmail.com"
+                    class="connect-option"
+                    id="hero-email-link"
+                    role="menuitem"
+                  >
+                    <span class="connect-opt-icon is-email">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                      </svg>
+                    </span>
+                    <span data-i18n="emailShort">Email</span>
+                  </a>
+
+                  <a
+                    href="https://www.facebook.com/mdmahir945"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="connect-option"
+                    id="hero-fb-link"
+                    role="menuitem"
+                  >
+                    <span class="connect-opt-icon is-fb">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M22.675 0h-21.35C.597 0 0 .597 0 1.326v21.348C0 23.403.597 24 1.326 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.597 1.323-1.326V1.326C24 .597 23.403 0 22.675 0z"/>
+                      </svg>
+                    </span>
+                    <span data-i18n="personalFbShort">Facebook</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: PODCAST -->
+    <section class="hub-section section-alt reveal" id="podcast" aria-label="Podcast">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="podcastEyebrow">01 / Podcast</span>
+          <h2 class="section-title" data-i18n="podcastSectionTitle">Conversations Unfiltered</h2>
+        </div>
+
+        <button
+          type="button"
+          class="editorial-card podcast-spotlight-card"
+          data-brand-key="ucPodcast"
+          aria-label="Open UC Podcast links"
+        >
+          <span class="corner-badge" data-i18n="podcastBadge">Co-hosted Duo</span>
+
+          <div class="podcast-media-wrap">
+            <img
+              src="images/uc-podcast.png.jpg"
+              alt="UC Podcast"
+              class="podcast-img"
+            />
+          </div>
+
+          <div class="podcast-content">
+            <span class="podcast-kicker" data-i18n="podcastKicker">Audio &amp; Video Series</span>
+            <h3 class="podcast-title">UC Podcast</h3>
+            <p class="podcast-desc" data-i18n="podcastDesc">
+              Honest, unscripted conversations on creativity, engineering, life, and modern
+              digital culture—co-hosted as a duo.
+            </p>
+            <span class="inline-action-pill">
+              <span data-i18n="podcastCta">Listen &amp; Watch</span>
+              <span>↗</span>
+            </span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CREATIONS -->
+    <section class="hub-section reveal" id="creations" aria-label="Personal Creations">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="creationsEyebrow">02 / Personal Creations</span>
+          <h2 class="section-title" data-i18n="creationsTitle">Visual Stories &amp; Channels</h2>
+        </div>
+
+        <div class="creations-grid">
+          <!-- Mahir Visuals Card (Light Warm Editorial Redesign) -->
+          <button
+            type="button"
+            class="editorial-card arch-card tilt-card"
+            data-brand-key="mahirVisuals"
+            aria-label="Open Mahir Visuals links"
+          >
+            <div class="card-glow"></div>
+            <div class="card-media-frame mv-light-frame">
+              <span class="mv-watermark" aria-hidden="true">Mahir Visuals</span>
+              <div class="mv-medallion">
+                <img
+                  src="images/mahir-visuals.png.png"
+                  alt="Mahir Visuals Logo"
+                  class="card-brand-img"
+                />
+              </div>
+            </div>
+            <div class="card-info">
+              <div class="card-info-top">
+                <h3 class="card-title">Mahir Visuals</h3>
+                <span class="card-arrow">↗</span>
+              </div>
+              <p class="card-desc" data-i18n="mvCardDesc">Cinematic edits, visual storytelling &amp; creative direction.</p>
+            </div>
+          </button>
+
+          <!-- MAHIR ZONE Card -->
+          <button
+            type="button"
+            class="editorial-card arch-card tilt-card"
+            data-brand-key="mahirZone"
+            aria-label="Open MAHIR ZONE links"
+          >
+            <div class="card-glow"></div>
+            <div class="card-media-frame">
+              <img
+                src="images/mahir-zone.png.png"
+                alt="MAHIR ZONE Logo"
+                class="card-brand-img"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-info-top">
+                <h3 class="card-title">MAHIR ZONE</h3>
+                <span class="card-arrow">↗</span>
+              </div>
+              <p class="card-desc" data-i18n="mzCardDesc">YouTube Channel, Facebook Page &amp; community group hub.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: WEBSITES -->
+    <section class="hub-section section-alt reveal" id="website" aria-label="My Websites">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="websiteEyebrow">03 / My Websites</span>
+          <h2 class="section-title" data-i18n="websiteSectionTitle">Featured Web Projects</h2>
+        </div>
+
+        <div class="websites-grid">
+          <!-- Card 1: Nihongo — Japanese Learning Platform -->
+          <div class="nihon-light-card">
+            <span class="nihon-watermark" aria-hidden="true">日本語</span>
+
+            <div class="nihon-card-top">
+              <span class="nihon-live-badge">
+                <span class="nihon-red-dot"></span>
+                <span data-i18n="nihonLive">Live</span>
+              </span>
+            </div>
+
+            <div class="nihon-card-body">
+              <div class="nihon-glyph-box speak-preview-box" aria-hidden="true">
+                <div class="speak-portrait-frame">
+                  <img
+                    src="images/mahir-nihongo.jpg"
+                    alt="Nihongo — Japanese Learning"
+                    class="speak-mini-avatar"
+                  />
+                </div>
+                <span class="speak-badge-pill">日本語 • Nihongo</span>
+                <span class="nihon-glyph-sub">Hiragana • Katakana • Kanji</span>
+              </div>
+
+              <div class="nihon-copy">
+                <span class="nihon-kicker" data-i18n="nihonKicker">Japanese Learning</span>
+                <h3 class="nihon-title" data-i18n="nihonTitle">Nihongo — Japanese Learning</h3>
+                <p class="nihon-desc" data-i18n="nihonDesc">
+                  A clean, lightweight Japanese learning platform crafted for effortless daily
+                  practice—open directly in your browser with no sign-in required.
+                </p>
+
+                <a
+                  href="https://mahirsensei1.github.io/nihongo/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="nihon-visit-btn"
+                  id="nihon-website-link"
+                >
+                  <span data-i18n="visitWebsite">Visit Website</span>
+                  <span>↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Mahir Speak — Daily English Vocabulary -->
+          <div class="nihon-light-card speak-light-card">
+            <span class="nihon-watermark speak-watermark" aria-hidden="true">Aa</span>
+
+            <div class="nihon-card-top">
+              <span class="nihon-live-badge speak-live-badge">
+                <span class="nihon-red-dot speak-green-dot"></span>
+                <span data-i18n="speakLive">Live</span>
+              </span>
+            </div>
+
+            <div class="nihon-card-body">
+              <div class="nihon-glyph-box speak-preview-box" aria-hidden="true">
+                <div class="speak-portrait-frame">
+                  <img
+                    src="images/mahir-speak.webp"
+                    alt="Mahir Speak — Daily English Vocabulary"
+                    class="speak-mini-avatar"
+                  />
+                </div>
+                <span class="speak-badge-pill">10 Words / Day</span>
+                <span class="nihon-glyph-sub">Gmail Login • Daily Practice</span>
+              </div>
+
+              <div class="nihon-copy">
+                <span class="nihon-kicker" data-i18n="speakKicker">English Vocabulary</span>
+                <h3 class="nihon-title" data-i18n="speakTitle">Mahir Speak — Daily Vocabulary</h3>
+                <p class="nihon-desc" data-i18n="speakDesc">
+                  Learn 10 new English words every day in a clean, interactive space—sign in with
+                  Gmail to unlock and track everything inside.
+                </p>
+
+                <a
+                  href="https://mahir-speak.netlify.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="nihon-visit-btn"
+                  id="speak-website-link"
+                >
+                  <span data-i18n="visitWebsite">Visit Website</span>
+                  <span>↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CONTACT (Bottom Section) -->
+    <section class="hub-section reveal" id="contact" aria-label="Contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="contactSectionEyebrow">04 / Contact</span>
+          <h2 class="section-title" data-i18n="contactTitle">Contact Abdullah Al Mahir</h2>
+        </div>
+
+        <div class="bottom-contact-grid">
+          <div class="contact-option-row bottom-contact-card">
+            <a href="mailto:abdullahalmahir.into@gmail.com" class="contact-main-link">
+              <span class="platform-icon-box is-email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </span>
+              <div>
+                <span class="platform-btn-label" data-i18n="directEmailLabel">Direct Email</span>
+                <span class="platform-btn-sub">abdullahalmahir.into@gmail.com</span>
+              </div>
+            </a>
+            <button type="button" class="copy-email-btn" id="bottom-copy-email-btn" data-i18n="copyBtn">
+              Copy
+            </button>
+          </div>
+
+          <a
+            href="https://www.facebook.com/mdmahir945"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="modal-platform-btn bottom-contact-card"
+            id="bottom-fb-link"
+          >
+            <div class="modal-platform-left">
+              <span class="platform-icon-box is-facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M22.675 0h-21.35C.597 0 0 .597 0 1.326v21.348C0 23.403.597 24 1.326 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.597 1.323-1.326V1.326C24 .597 23.403 0 22.675 0z"/>
+                </svg>
+              </span>
+              <div>
+                <span class="platform-btn-label" data-i18n="personalFbLabel">Personal Facebook</span>
+                <span class="platform-btn-sub">Abdullah Al Mahir</span>
+              </div>
+            </div>
+            <span class="platform-btn-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#home" class="footer-brand">Mahir.</a>
+      <p class="footer-copy">© <span id="current-year"></span> Abdullah Al Mahir.</p>
+    </div>
+  </footer>
+
+  <!-- Glassmorphic Modal for Brand Links -->
+  <div class="glass-modal-backdrop" id="brand-modal" aria-hidden="true">
+    <div class="glass-modal" role="dialog" aria-modal="true" aria-labelledby="modal-brand-name">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">✕</button>
+
+      <div class="modal-brand-header">
+        <img src="" alt="" class="modal-brand-thumb" id="modal-brand-img" />
+        <div>
+          <span class="modal-category-tag" id="modal-brand-category">Personal Creations</span>
+          <h3 class="modal-brand-title" id="modal-brand-name">Brand Name</h3>
+          <p class="modal-brand-desc" id="modal-brand-desc"></p>
+        </div>
+      </div>
+
+      <div class="modal-links-list" id="modal-links-list"></div>
+    </div>
+  </div>
+
+  <!-- Glassmorphic Contact Modal (Direct Email + Personal Facebook) -->
+  <div class="glass-modal-backdrop" id="contact-modal" aria-hidden="true">
+    <div class="glass-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+      <button type="button" class="modal-close" id="contact-close-btn" aria-label="Close contact modal">✕</button>
+
+      <div class="contact-modal-header">
+        <span class="modal-category-tag" data-i18n="contactEyebrow">Get in Touch</span>
+        <h3 class="modal-brand-title" id="contact-modal-title" data-i18n="contactTitle">Contact Abdullah Al Mahir</h3>
+        <p class="modal-brand-desc" data-i18n="contactSubtitle">
+          Reach out directly via email or connect on Facebook.
+        </p>
+      </div>
+
+      <div class="modal-links-list">
+        <!-- Direct Email + Copy Button -->
+        <div class="contact-option-row">
+          <a href="mailto:abdullahalmahir.into@gmail.com" class="contact-main-link">
+            <span class="platform-icon-box is-email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </span>
+            <div>
+              <span class="platform-btn-label" data-i18n="directEmailLabel">Direct Email</span>
+              <span class="platform-btn-sub">abdullahalmahir.into@gmail.com</span>
+            </div>
+          </a>
+          <button type="button" class="copy-email-btn" id="copy-email-btn" data-i18n="copyBtn">
+            Copy
+          </button>
+        </div>
+
+        <!-- Personal Facebook -->
+        <a
+          href="https://www.facebook.com/mdmahir945"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="modal-platform-btn"
+          id="contact-fb-link"
+        >
+          <div class="modal-platform-left">
+            <span class="platform-icon-box is-facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M22.675 0h-21.35C.597 0 0 .597 0 1.326v21.348C0 23.403.597 24 1.326 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.597 1.323-1.326V1.326C24 .597 23.403 0 22.675 0z"/>
+              </svg>
+            </span>
+            <div>
+              <span class="platform-btn-label" data-i18n="personalFbLabel">Personal Facebook</span>
+              <span class="platform-btn-sub">Abdullah Al Mahir</span>
+            </div>
+          </div>
+          <span class="platform-btn-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
