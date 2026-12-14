@@ -26,6 +26,9 @@ const SOCIAL_LINKS = {
       navPodcast: 'Podcast',
       navWebsite: 'Website',
       navContact: 'Contact',
+      themeWarm: 'Warm',
+      themeLight: 'Light',
+      themeDark: 'Dark',
       heroName: 'Abdullah Al Mahir',
       engEyebrow: 'Discipline 01',
       engTitle: 'Mechanical Engineer',
@@ -76,6 +79,9 @@ const SOCIAL_LINKS = {
       navPodcast: 'পডকাস্ট',
       navWebsite: 'ওয়েবসাইট',
       navContact: 'যোগাযোগ',
+      themeWarm: 'ওয়ার্ম',
+      themeLight: 'লাইট',
+      themeDark: 'ডার্ক',
       heroName: 'আবদুল্লাহ আল মাহির',
       engEyebrow: 'ডিসিপ্লিন ০১',
       engTitle: 'মেকানিক্যাল ইঞ্জিনিয়ার',
@@ -217,6 +223,40 @@ const SOCIAL_LINKS = {
   };
 
   let currentLang = 'en';
+
+  // 3-Mode Theme Switcher (Warm | Light | Dark)
+  const THEME_STORAGE_KEY = 'mahir_portfolio_theme';
+  const themeButtons = document.querySelectorAll('.theme-btn[data-theme]');
+  const validThemes = new Set(['warm', 'light', 'dark']);
+
+  function applyTheme(theme) {
+    const targetTheme = validThemes.has(theme) ? theme : 'warm';
+    document.documentElement.setAttribute('data-theme', targetTheme);
+    themeButtons.forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.theme === targetTheme);
+    });
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, targetTheme);
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  try {
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    if (savedTheme && validThemes.has(savedTheme)) {
+      applyTheme(savedTheme);
+    }
+  } catch {
+    // ignore storage errors
+  }
+
+  themeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyTheme(btn.dataset.theme);
+      playPop();
+    });
+  });
 
   // Language Toggle (EN | বাংলা)
   const langButtons = document.querySelectorAll('.lang-btn[data-lang]');
@@ -456,7 +496,7 @@ const SOCIAL_LINKS = {
     });
   }
 
-  // Subtle Tactile Sound Effects (Web Audio API — Whoosh & Pop)
+  // Subtle Tactile Sound Effects (Web Audio API — Immediate First-Click Unlock)
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   let audioCtx = null;
   let lastWhooshTime = 0;
@@ -470,18 +510,11 @@ const SOCIAL_LINKS = {
     return audioCtx;
   }
 
-  ['pointerdown', 'keydown'].forEach((evt) => {
-    document.addEventListener(evt, ensureAudio, { once: true, passive: true });
+  ['pointerdown', 'mousedown', 'touchstart', 'keydown'].forEach((evt) => {
+    document.addEventListener(evt, ensureAudio, { passive: true });
   });
 
-  function playWhoosh() {
-    const nowMs = performance.now();
-    if (nowMs - lastWhooshTime < 110) return;
-    lastWhooshTime = nowMs;
-
-    const ctx = ensureAudio();
-    if (!ctx || ctx.state !== 'running') return;
-
+  function triggerWhooshSound(ctx) {
     const now = ctx.currentTime;
     const duration = 0.16;
     const bufferSize = Math.floor(ctx.sampleRate * duration);
@@ -503,7 +536,7 @@ const SOCIAL_LINKS = {
 
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.055, now + 0.04);
+    gain.gain.linearRampToValueAtTime(0.06, now + 0.04);
     gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
     noise.connect(filter);
@@ -511,6 +544,21 @@ const SOCIAL_LINKS = {
     gain.connect(ctx.destination);
     noise.start(now);
     noise.stop(now + duration);
+  }
+
+  function playWhoosh(fromClick = false) {
+    const nowMs = performance.now();
+    if (!fromClick && nowMs - lastWhooshTime < 110) return;
+    lastWhooshTime = nowMs;
+
+    const ctx = ensureAudio();
+    if (!ctx) return;
+
+    if (ctx.state === 'running') {
+      triggerWhooshSound(ctx);
+    } else if (fromClick) {
+      ctx.resume().then(() => triggerWhooshSound(ctx)).catch(() => {});
+    }
   }
 
   function playPop() {
@@ -525,7 +573,7 @@ const SOCIAL_LINKS = {
       osc.frequency.setValueAtTime(580, now);
       osc.frequency.exponentialRampToValueAtTime(220, now + 0.085);
 
-      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.setValueAtTime(0.095, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
 
       osc.connect(gain);
@@ -543,21 +591,21 @@ const SOCIAL_LINKS = {
 
   const heroPortraitFrame = document.getElementById('hero-portrait-frame');
   if (heroPortraitFrame) {
-    heroPortraitFrame.addEventListener('mouseenter', playWhoosh);
+    heroPortraitFrame.addEventListener('mouseenter', () => playWhoosh(false));
     heroPortraitFrame.addEventListener('click', playPop);
   }
 
   document.querySelectorAll('.nav-link').forEach((el) => {
-    el.addEventListener('mouseenter', playWhoosh);
-    el.addEventListener('click', playWhoosh);
+    el.addEventListener('mouseenter', () => playWhoosh(false));
+    el.addEventListener('click', () => playWhoosh(true));
   });
 
   document.querySelectorAll('.editorial-card, .nihon-light-card').forEach((card) => {
-    card.addEventListener('mouseenter', playWhoosh);
+    card.addEventListener('mouseenter', () => playWhoosh(false));
     card.addEventListener('click', playPop);
   });
 
-  document.querySelectorAll('.nihon-visit-btn, .connect-trigger-pill').forEach((btn) => {
+  document.querySelectorAll('.nihon-visit-btn, .connect-trigger-pill, .lang-btn, .brand-logo').forEach((btn) => {
     btn.addEventListener('click', playPop);
   });
 
