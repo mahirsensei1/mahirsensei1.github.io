@@ -213,14 +213,15 @@ button {
 .nav-right-group {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 10px;
 }
 
 .nav-pill-bar {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 8px;
+  gap: 4px;
+  height: 42px;
+  padding: 4px 6px;
   border-radius: 999px;
   background: var(--pill-bg);
   border: 1px solid var(--border-beige);
@@ -279,25 +280,33 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  padding: 4px;
+  height: 42px;
+  padding: 4px 5px;
   border-radius: 999px;
   background: var(--pill-bg);
   border: 1px solid var(--border-beige);
+  box-shadow: 0 8px 24px rgba(26, 26, 26, 0.05);
 }
 
 .theme-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  height: 32px;
   background: transparent;
   border: none;
   cursor: pointer;
-  padding: 4px 9px;
+  padding: 0 10px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--text-warm-gray);
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-editorial);
+}
+
+.theme-btn:hover {
+  color: var(--text-charcoal);
+  transform: translateY(-1px);
 }
 
 .theme-btn.is-active {
@@ -321,11 +330,43 @@ button {
 .lang-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
+  gap: 3px;
+  height: 42px;
+  padding: 4px 8px;
   border-radius: 999px;
-  background: var(--bg-sand);
+  background: var(--pill-bg);
   border: 1px solid var(--border-beige);
+  box-shadow: 0 8px 24px rgba(26, 26, 26, 0.05);
+}
+
+/* Sound Toggle Pill */
+.sound-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--pill-bg);
+  border: 1px solid var(--border-beige);
+  color: var(--text-charcoal);
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(26, 26, 26, 0.05);
+  transition: transform 0.2s var(--ease-editorial), background 0.2s ease, border-color 0.2s ease;
+}
+
+.sound-toggle-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-gold);
+}
+
+.sound-toggle-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.sound-toggle-btn .hidden {
+  display: none;
 }
 
 .lang-btn {

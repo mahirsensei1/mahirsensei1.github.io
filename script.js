@@ -496,13 +496,26 @@ const SOCIAL_LINKS = {
     });
   }
 
-  // Subtle Tactile Sound Effects (Web Audio API — Immediate First-Click Unlock)
+  // Subtle Tactile Sound Effects (Web Audio API — Immediate Unlock & Sound Toggle)
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   let audioCtx = null;
   let lastWhooshTime = 0;
+  let soundEnabled = true;
+
+  const soundToggleBtn = document.getElementById('sound-toggle-btn');
+  const soundIconOn = soundToggleBtn?.querySelector('.sound-icon-on');
+  const soundIconOff = soundToggleBtn?.querySelector('.sound-icon-off');
+
+  function updateSoundUI() {
+    if (!soundToggleBtn) return;
+    soundToggleBtn.classList.toggle('is-on', soundEnabled);
+    soundIconOn?.classList.toggle('hidden', !soundEnabled);
+    soundIconOff?.classList.toggle('hidden', soundEnabled);
+    soundToggleBtn.title = soundEnabled ? 'Sound On' : 'Sound Muted';
+  }
 
   function ensureAudio() {
-    if (!AudioCtx) return null;
+    if (!soundEnabled || !AudioCtx) return null;
     if (!audioCtx) audioCtx = new AudioCtx();
     if (audioCtx.state === 'suspended') {
       audioCtx.resume().catch(() => {});
@@ -510,8 +523,14 @@ const SOCIAL_LINKS = {
     return audioCtx;
   }
 
-  ['pointerdown', 'mousedown', 'touchstart', 'keydown'].forEach((evt) => {
+  ['pointerdown', 'mousedown', 'touchstart', 'keydown', 'mousemove'].forEach((evt) => {
     document.addEventListener(evt, ensureAudio, { passive: true });
+  });
+
+  soundToggleBtn?.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    updateSoundUI();
+    if (soundEnabled) playPop();
   });
 
   function triggerWhooshSound(ctx) {
@@ -547,6 +566,7 @@ const SOCIAL_LINKS = {
   }
 
   function playWhoosh(fromClick = false) {
+    if (!soundEnabled) return;
     const nowMs = performance.now();
     if (!fromClick && nowMs - lastWhooshTime < 110) return;
     lastWhooshTime = nowMs;
@@ -562,6 +582,7 @@ const SOCIAL_LINKS = {
   }
 
   function playPop() {
+    if (!soundEnabled) return;
     const ctx = ensureAudio();
     if (!ctx) return;
 
