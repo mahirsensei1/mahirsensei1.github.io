@@ -575,7 +575,7 @@ button {
   image-rendering: auto;
   transform-origin: bottom center;
   border-radius: 0 0 20px 20px;
-  filter: drop-shadow(0 16px 28px rgba(26, 26, 26, 0.15)) contrast(1.03) saturate(1.04);
+  filter: drop-shadow(0 16px 28px rgba(26, 26, 26, 0.14));
   backface-visibility: hidden;
   transition:
     transform 0.5s var(--ease-editorial),
@@ -584,7 +584,7 @@ button {
 
 .portrait-arch-frame:hover .hero-portrait {
   transform: scale(1.16) translateY(-10px);
-  filter: drop-shadow(0 28px 46px rgba(26, 26, 26, 0.24)) contrast(1.04) saturate(1.05);
+  filter: drop-shadow(0 28px 46px rgba(26, 26, 26, 0.22));
 }
 
 /* Highlighted Corner Connect Hover Menu (Under Video Editor) */
@@ -786,11 +786,11 @@ button {
     transform 0.35s var(--ease-editorial),
     box-shadow 0.4s var(--ease-editorial),
     border-color 0.3s ease;
-  transform-style: preserve-3d;
   overflow: hidden;
 }
 
 .editorial-card:hover {
+  transform: translateY(-6px);
   box-shadow: var(--shadow-hover);
   border-color: var(--accent-gold);
 }
@@ -1444,8 +1444,9 @@ button {
   position: relative;
   z-index: 2;
   border-top: 1px solid var(--border-beige);
-  background: rgba(239, 236, 230, 0.65);
+  background: var(--bg-sand);
   padding: 28px 0;
+  transition: background 0.3s ease;
 }
 
 .footer-inner {
@@ -1533,23 +1534,46 @@ button {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 760px) {
   .container {
-    padding: 0 18px;
+    padding: 0 16px;
+  }
+
+  .site-header {
+    height: auto;
+    padding: 10px 0;
+  }
+
+  .nav-inner {
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   .nav-right-group {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
     gap: 8px;
   }
 
   .nav-pill-bar {
-    gap: 2px;
+    order: 3;
+    width: 100%;
+    height: auto;
+    justify-content: space-between;
+    gap: 4px;
     padding: 4px;
   }
 
   .nav-link {
     font-size: 12px;
-    padding: 5px 9px;
+    padding: 6px 8px;
+    flex: 1;
+    text-align: center;
+  }
+
+  .nav-link:hover {
+    transform: none;
   }
 
   .footer-inner {
@@ -1564,11 +1588,17 @@ button {
   }
 
   .nihon-light-card {
-    padding: 22px 20px;
+    padding: 22px 18px;
   }
 
   .nihon-card-top {
     flex-wrap: wrap;
     gap: 8px;
+  }
+}
+
+@media (hover: none) {
+  .portrait-arch-frame:hover .hero-portrait {
+    transform: none;
   }
 }
