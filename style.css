@@ -272,7 +272,7 @@ button {
 
 .hero-name-header {
   position: relative;
-  z-index: 10;
+  z-index: 1;
   text-align: center;
   margin-bottom: 28px;
 }
@@ -287,6 +287,8 @@ button {
 }
 
 .hero-grid {
+  position: relative;
+  z-index: 5;
   display: grid;
   grid-template-columns: 1fr auto 1.08fr;
   align-items: center;
@@ -368,12 +370,15 @@ button {
 
 /* Background-Removed Portrait with Hover Pop-Out Zoom */
 .hero-portrait-wrap {
+  position: relative;
+  z-index: 10;
   display: flex;
   justify-content: center;
 }
 
 .portrait-arch-frame {
   position: relative;
+  z-index: 10;
   height: clamp(400px, 64vh, 570px);
   aspect-ratio: 3 / 4;
   padding: 10px;
