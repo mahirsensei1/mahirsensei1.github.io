@@ -11,8 +11,8 @@ const SOCIAL_LINKS = {
   mahirZoneYT: 'https://www.youtube.com/@MahirZone10',
   mahirZoneFB: 'https://www.facebook.com/profile.php?id=61595590607606',
   mahirZoneGroup: 'https://www.facebook.com/share/g/19xyZ18cf7/',
-  ucPodcastYT: 'https://www.youtube.com/', // <-- আপনার UC Podcast YouTube লিংক দিন
-  ucPodcastFB: 'https://www.facebook.com/', // <-- আপনার UC Podcast Facebook লিংক দিন
+  ucPodcastYT: 'https://www.youtube.com/channel/UCFtkmGm6L59yGqgvfApOa4A',
+  ucPodcastFB: 'https://www.facebook.com/profile.php?id=61597730305411',
   nihonWebsite: 'https://mahirsensei1.github.io/nihongo/',
   mahirSpeakWebsite: 'https://mahir-speak.netlify.app/',
 };
@@ -177,13 +177,13 @@ const SOCIAL_LINKS = {
       ],
     },
     ucPodcast: {
-      name: 'UC Podcast',
+      name: 'UC Podcast BD',
       category: { en: 'Podcast • Co-hosted Duo', bn: 'পডকাস্ট • যৌথ সঞ্চালনা' },
       description: {
         en: 'Unfiltered conversations on creativity, engineering & modern culture.',
         bn: 'সৃজনশীলতা, ইঞ্জিনিয়ারিং ও আধুনিক সংস্কৃতি নিয়ে নির্ভেজাল আড্ডা।',
       },
-      image: 'images/uc-podcast.png.jpg',
+      image: 'images/UC%20Podcast%20BD%20-%20Logo.png',
       links: [
         {
           platform: 'youtube',
